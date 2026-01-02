@@ -1,0 +1,61 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+
+# Install Homebrew if not installed
+if ! command -v brew &> /dev/null; then
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+brew bundle --no-lock --file=/dev/stdin <<EOF
+tap "azure/functions"
+tap "homebrew/cask"
+tap "homebrew/core"
+tap "tw93/tap"
+
+# Essentials
+brew "age"
+brew "chezmoi"
+brew "fish"
+brew "git"
+
+# Other tools
+brew "openssl@3"
+brew "gettext"
+brew "aria2"
+brew "cabextract"
+brew "cdrtools"
+brew "libyaml"
+brew "cocoapods"
+brew "dasel"
+brew "docker"
+brew "docker-compose"
+brew "exiftool"
+brew "fastfetch"
+brew "fd"
+brew "x265"
+brew "ffmpeg"
+brew "gawk"
+brew "gh"
+brew "libgpg-error"
+brew "gnupg"
+brew "go"
+brew "gzip"
+brew "jq"
+brew "nano"
+brew "nmap"
+brew "openssh"
+brew "php"
+brew "pinentry-mac"
+brew "pkgconf"
+brew "ruby-build"
+brew "tree"
+brew "unar"
+brew "unzip"
+brew "wget"
+brew "wimlib"
+brew "azure/functions/azure-functions-core-tools@4"
+brew "tw93/tap/mole"
+cask "git-credential-manager"
+EOF
+{{ end -}}
